@@ -5,7 +5,7 @@ const [t,projects,manifest]=await Promise.all([load(`i18n/${lang}.json`),load('d
 document.documentElement.lang=lang;
 const $=s=>document.querySelector(s);
 const icons={instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',linkedin:'<path fill="currentColor" stroke="none" d="M3 8h4v13H3z M9 8h4v2c1-1.6 2.5-2.4 4.3-2.4 3.5 0 4.7 2.2 4.7 5.7V21h-4v-7c0-2-.5-3-2.2-3-1.8 0-2.8 1.2-2.8 3.2V21H9z"/><circle cx="5" cy="4" r="2.2" fill="currentColor" stroke="none"/>'};
-const SOCIAL_FALLBACK={instagram:"https://www.instagram.com/",linkedin:"https://www.linkedin.com/"};
+const SOCIAL_FALLBACK={instagram:"https://www.instagram.com/federicatebaldistudio/",linkedin:"https://www.linkedin.com/authwall?trk=bf&trkInfo=AQFDLzaMCZ-HEwAAAaJg4uQgWTMkqCHLoAl41dEiNt-IDd5VGrce2uEV4RCey4Ll6joCuaEyLV0cVELkpP1YijAdLRDiITh55grvEYQnsZjmDjXtWRjXPryOWV9PwXo5LTtcpXI=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Ffederica-tebaldi-971a60155%2F%3FcontentTrackingId%3DuCENDkaKTiC70DfHNmHWjQ%253D%253D%26viewName%3Dpremium-nav-upsell-text%26upsellOrderOrigin%3DTracking%253Av1%253Apremium_nav_upsell_text%253ANav%253AIn-Product/"};
 const categories=[['',t.all],['residenziale',t.residential],['ristorazione',t.ristorazione],['uffici',t.offices]];
 const SOCIAL={};
 const social=Object.entries(icons).map(([k,v])=>`<a ${SOCIAL[k]?`href="${SOCIAL[k]}" target="_blank" rel="noopener"`:`href="${SOCIAL_FALLBACK[k]}" target="_blank" rel="noopener"`} aria-label="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${v}</svg></a>`).join('');
