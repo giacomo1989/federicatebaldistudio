@@ -14,3 +14,6 @@ Vercel: importare il repository, preset Other; vercel.json configura il build e 
 
 ## V9 — Footer e privacy
 Copyright con anno automatico, link privacy e credito studio su tutte le pagine. La pagina privacy è una bozza trilingue: completare i dati del titolare, i contatti e verificare configurazione hosting, conservazione e trasferimenti prima della pubblicazione. L'archivio ricevuto non contiene images/: conservare la cartella locale e il manifest. Nessun banner aggiunto; verificare i requisiti effettivi degli strumenti di memorizzazione prima del lancio.
+
+## V10 — Migrazione categoria Ristorazione
+Prima di pubblicare, rinominare la cartella locale `images/projects/retail` in `images/projects/ristorazione` (mantenendo tutte le sottocartelle e foto). L'archivio di aggiornamento non contiene immagini. I percorsi del manifest sono già aggiornati; dopo la rinomina è possibile rigenerarlo con `node scripts/generate-images.mjs` dalla radice del sito. Non eseguire il generatore senza la cartella immagini.

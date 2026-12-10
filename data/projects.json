@@ -242,16 +242,16 @@
   {
     "id": "ex-foro",
     "name": "EX FORO",
-    "category": "retail",
+    "category": "ristorazione",
     "year": "2021–2022",
     "area": 950,
     "status": "completed",
     "order": 9,
-    "imageFolder": "images/projects/retail/ex-foro",
+    "imageFolder": "images/projects/ristorazione/ex-foro",
     "translations": {
       "it": {
         "location": "Padova",
-        "type": "Hospitality",
+        "type": "Ristorazione",
         "client": "The Food Hub s.r.l.",
         "description": "L’Ex Foro Boario di Padova, edificio storico dei primi del Novecento affacciato su Prato della Valle, ospita un ristorante dal carattere cosmopolita in cui l’identità storica del luogo incontra una visione architettonica contemporanea.\nA ridefinire lo spazio è anche l'illuminazione, concepita come un vero e proprio ponte temporale. Da un lato, l'installazione aerea organica e minimale disegnata su misura per il locale dichiara la contemporaneità e l'internazionalità del progetto; dall'altro, tagli di luce radente e accenti puntuali mettono a nudo la texture dei mattoni storici e la monumentalità degli spazi. Il risultato è un’atmosfera teatrale ma intima, dove la transizione tra la Padova storica e l'esperienza cosmopolita interna avviene in modo fluido e suggestivo."
       },
@@ -263,7 +263,7 @@
       },
       "es": {
         "location": "Padua",
-        "type": "Hostelería",
+        "type": "Restauración",
         "client": "The Food Hub s.r.l.",
         "description": "El antiguo Foro Boario de Padua, edificio histórico de principios del siglo XX frente a Prato della Valle, alberga un restaurante cosmopolita donde la identidad histórica del lugar se encuentra con una visión arquitectónica contemporánea.\nLa iluminación redefine el espacio como un puente temporal. Una instalación suspendida orgánica y minimalista, diseñada a medida, expresa el carácter contemporáneo e internacional del proyecto, mientras la luz rasante y los acentos puntuales revelan la textura del ladrillo histórico y la monumentalidad de los espacios. El resultado es una atmósfera teatral e íntima, con una transición fluida y evocadora entre la Padua histórica y el interior cosmopolita."
       }
@@ -278,16 +278,16 @@
   {
     "id": "due-carrare",
     "name": "DUE CARRARE",
-    "category": "retail",
+    "category": "ristorazione",
     "year": 2026,
     "area": null,
     "status": "completed",
     "order": 10,
-    "imageFolder": "images/projects/retail/due-carrare",
+    "imageFolder": "images/projects/ristorazione/due-carrare",
     "translations": {
       "it": {
         "location": "Due Carrare",
-        "type": "Hospitality",
+        "type": "Ristorazione",
         "client": "Privato",
         "description": "INFO MANCANTE"
       },
@@ -299,7 +299,7 @@
       },
       "es": {
         "location": "Due Carrare",
-        "type": "Hostelería",
+        "type": "Restauración",
         "client": "Cliente privado",
         "description": "INFORMACIÓN NO DISPONIBLE"
       }
