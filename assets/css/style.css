@@ -313,7 +313,7 @@ main {
     margin: 65px 0 0
 }
 
-@media(max-width:960px) {
+@media(max-width:700px) {
     header {
         grid-template-columns: 1fr auto 1fr;
         min-height: 85px;
@@ -649,7 +649,7 @@ nav a,
     display: none
 }
 
-@media(max-width:900px) and (min-width:961px) {
+@media(max-width:900px) and (min-width:701px) {
     nav {
         gap: 10px;
         font-size: 13px
@@ -660,7 +660,7 @@ nav a,
     }
 }
 
-@media(max-width:960px) {
+@media(max-width:700px) {
     .language {
         font-size: 15px
     }
@@ -753,7 +753,7 @@ nav a,
     text-decoration-thickness: 1px;
 }
 
-@media(max-width:960px) {
+@media(max-width:700px) {
     .language-options {
         right: 50%;
         transform: translateX(50%);
@@ -792,7 +792,7 @@ nav a,
     overflow-wrap: anywhere;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 700px) {
     .project-info dl {
         padding: 12px 16px;
     }
@@ -813,8 +813,8 @@ nav .submenu, nav .language-options {
     font-size: 12px;
     font-weight: 300;
 }
-nav .submenu { min-width: 155px; }
-nav .language-options { min-width: 64px; }
+nav .submenu { min-width: 105px; }
+nav .language-options { min-width: 45px; }
 nav .submenu:not([hidden]), nav .language-options:not([hidden]) { display: flex; flex-direction: column; }
 nav .submenu[hidden], nav .language-options[hidden] { display: none; }
 nav .submenu a, nav .language-options button {
@@ -831,7 +831,7 @@ nav .language-options button[aria-current="true"] { text-decoration: underline; 
 .sub-toggle svg { transition: transform .25s ease; }
 .sub-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .dropdown { padding: 6px 0; }
-@media (max-width:960px) {
+@media (max-width:700px) {
     nav .submenu, nav .language-options {
         position: static;
         transform: none;
@@ -863,7 +863,7 @@ nav .submenu a[aria-current="location"] {
 .privacy h1 { font-size:25px; font-weight:400; margin:0 0 30px; }
 .privacy h2 { font-size:16px; font-weight:400; margin:24px 0 8px; }
 .privacy p { margin:0; }
-@media(max-width:960px) {
+@media(max-width:700px) {
   .home footer { padding:0 0 20px; }
   .footer-stack { gap:3px; }
   .footer-copyright { font-size:10px; }
@@ -872,40 +872,15 @@ nav .submenu a[aria-current="location"] {
   .privacy { width:84%; margin:25px auto 50px; }
 }
 
-/* V10: editorial project details */
-/* V11: align dropdowns to their labels, reserve space at the right edge. */
-header {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+/* V13: align dropdown borders with their labels. */
+@media (min-width:701px) {
+    nav .submenu, nav .language-options { left:0; right:auto; transform:none; }
+    nav .language { min-width: 0; }
+    nav .language-options { width:42px; min-width:0; }
+    nav .language-options button { padding-inline:8px; }
+    header { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+    .brand { grid-column:2; justify-self:center; }
+    .social { grid-column:1; justify-self:start; }
+    nav { grid-column:3; }
 }
-.brand {
-    grid-column: 2;
-    justify-self: center;
-    text-align: center;
-}
-.brand img { display: block; object-fit: contain; }
-@media (min-width:961px) {
-    nav { grid-column: 3; grid-row: 1; gap: clamp(12px, 1.6vw, 24px); }
-    nav .submenu, nav .language-options {
-        left: 0;
-        right: auto;
-        transform: none;
-    }
-    nav .language { min-width: 64px; }
-    nav .language-options { width: 100%; }
-}
-
-.project-info h1, .project-info .status {
-    text-align: center;
-}
-.project-info dl {
-    width: 100%;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-}
-
-/* V12: mirror the visible language control inset on desktop. */
-@media (min-width:961px) {
-    header > .social { grid-column: 1; grid-row: 1; justify-self: start; margin-left: var(--social-inset, 0px); }
-}
+.social a[aria-label="linkedin"] { color:#000; }

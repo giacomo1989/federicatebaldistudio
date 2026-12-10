@@ -4,24 +4,12 @@ const load=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.jso
 const [t,projects,manifest]=await Promise.all([load(`i18n/${lang}.json`),load('data/projects.json'),load('data/images-manifest.json')]);
 document.documentElement.lang=lang;
 const $=s=>document.querySelector(s);
-const icons={instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',linkedin:'<path d="M5 9v11M10 20V9m0 5c0-7 9-7 9 0v6"/><circle cx="5" cy="4" r="1" fill="currentColor"/>'};
+const icons={instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',linkedin:'<path fill="currentColor" stroke="none" d="M3 8h4v13H3z M9 8h4v2c1-1.6 2.5-2.4 4.3-2.4 3.5 0 4.7 2.2 4.7 5.7V21h-4v-7c0-2-.5-3-2.2-3-1.8 0-2.8 1.2-2.8 3.2V21H9z"/><circle cx="5" cy="4" r="2.2" fill="currentColor" stroke="none"/>'};
 const SOCIAL_FALLBACK={instagram:"https://www.instagram.com/",linkedin:"https://www.linkedin.com/"};
 const categories=[['',t.all],['residenziale',t.residential],['ristorazione',t.ristorazione],['uffici',t.offices]];
 const SOCIAL={};
 const social=Object.entries(icons).map(([k,v])=>`<a ${SOCIAL[k]?`href="${SOCIAL[k]}" target="_blank" rel="noopener"`:`href="${SOCIAL_FALLBACK[k]}" target="_blank" rel="noopener"`} aria-label="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${v}</svg></a>`).join('');
 $('header').innerHTML=`<div class="social">${social}</div><a class="brand" href="index.html"><img src="images/logo.png" alt="FT"><span style="font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;font-weight: 300;">federica tebaldi studio</span></a><button class="menu-toggle" aria-label="${t.open}" aria-expanded="false"><i></i><i></i></button><nav aria-label="Navigazione"><a href="studio.html">${t.studio}</a><div class="dropdown"><a href="progetti.html">${t.projects}</a><button class="sub-toggle" aria-controls="project-options" aria-label="${t.categories}" aria-expanded="false"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8 10 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="project-options" hidden>${categories.map(([id,label])=>`<a href="progetti.html${id?'?categoria='+id:''}">${label}</a>`).join('')}</div></div><a href="contatti.html">${t.contact}</a><div class="language"><button type="button" class="language-toggle" aria-label="Language" aria-expanded="false" aria-controls="language-options">${lang.toUpperCase()}<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8 10 4.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button><div class="language-options" id="language-options" hidden>${['it','en','es'].map(l=>`<button type="button" data-lang="${l}" lang="${l}" aria-current="${l===lang?'true':'false'}">${l.toUpperCase()}</button>`).join('')}</div></div></nav>`;
-// V12: match the social icons to the right edge of the language arrow.
-const syncHeaderInsets=()=>{
-  const header=$('header'), arrow=$('.language-toggle svg');
-  if(!matchMedia('(min-width:961px)').matches){header.style.removeProperty('--social-inset');return;}
-  const right=header.getBoundingClientRect().right-arrow.getBoundingClientRect().right;
-  const padding=parseFloat(getComputedStyle(header).paddingLeft)||0;
-  header.style.setProperty('--social-inset',`${Math.max(0,right-padding)}px`);
-};
-syncHeaderInsets();
-window.addEventListener('resize',syncHeaderInsets);
-if(document.fonts)document.fonts.ready.then(syncHeaderInsets);
-if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(syncHeaderInsets);observer.observe($('.language-toggle'));observer.observe($('header'));}
 $('footer').innerHTML=`<div class="footer-stack"><span class="footer-copyright">© ${new Date().getFullYear()} federica tebaldi studio</span><a class="footer-privacy" href="privacy.html">${t.privacyLink}</a><a class="footer-powered" href="https://geividigitalstudio.com" target="_blank" rel="noopener">POWERED BY GEIVI DIGITAL STUDIO</a></div>`;
 const toggle=$('.menu-toggle');toggle.onclick=()=>{let open=document.body.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',open);toggle.setAttribute('aria-label',open?t.close:t.open);};
 const menus=[
@@ -34,8 +22,8 @@ const setOpen=(menu,open)=>{
 };
 const openMenu=menu=>{menus.forEach(m=>setOpen(m,m===menu));};
 for(const menu of menus){
-  menu.root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(min-width:961px)').matches)openMenu(menu)});
-  menu.root.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&matchMedia('(min-width:961px)').matches)setOpen(menu,false)});
+  menu.root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(min-width:701px)').matches)openMenu(menu)});
+  menu.root.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&matchMedia('(min-width:701px)').matches)setOpen(menu,false)});
   menu.trigger.addEventListener('click',()=>{if(menu.panel.hidden)openMenu(menu);else setOpen(menu,false)});
   menu.root.addEventListener('focusout',e=>{if(!menu.root.contains(e.relatedTarget))setOpen(menu,false)});
   menu.root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.panel.hidden){e.stopPropagation();setOpen(menu,false);menu.trigger.focus()}else if(e.key==='ArrowDown'&&e.target===menu.trigger){e.preventDefault();openMenu(menu);menu.panel.querySelector('a,button')?.focus()}});
@@ -45,6 +33,7 @@ document.addEventListener('click',e=>{for(const menu of menus)if(!menu.root.cont
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))toggle.click()});
 toggle.addEventListener('click',()=>{if(!document.body.classList.contains('menu-open'))menus.forEach(m=>setOpen(m,false))});
 const params=new URLSearchParams(location.search);
+if(params.get('categoria')==='retail')params.set('categoria','ristorazione');
 // V8: persist the active project category in the navigation.
 if($('.grid') || $('.detail')){
   const currentCategory=$('.detail')?projects.find(p=>p.id===params.get('id'))?.category:(params.get('categoria')||'');
