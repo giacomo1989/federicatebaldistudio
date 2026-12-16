@@ -884,3 +884,9 @@ nav .submenu a[aria-current="location"] {
     nav { grid-column:3; }
 }
 .social a[aria-label="linkedin"] { color:#000; }
+
+/* Project detail: editorial layout and distinct technical labels */
+.project-info h1 { text-align: center; }
+.project-info dl { background: transparent; padding: 0; }
+.project-info dt { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+.project-info dd { font-weight: 300; }
